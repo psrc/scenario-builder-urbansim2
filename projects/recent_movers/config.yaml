@@ -1,0 +1,53 @@
+# Set data and user input location
+input_dir: 'C:\Users\jkolberg\PythonProjects\PSRC\scenario-builder-urbansim2\projects\recent_movers\inputs'
+# Name of GIS layer or shapefile within input_dir. This layer must contain the TAZs for the study area.
+gis_layer_name: 'taz2010.shp'
+#input_land_use_path: 'C:\Workspace\lu_allocation_inputs\land_use\2050's
+# input_pums_data_path: 'C:\Workspace\lu_allocation_inputs\pums_data'
+#input_gis_data_path: 'C:\Workspace\lu_allocation_inputs\gis_data.gdb'
+
+# Controls are generated first, then synthetic population is allocated. Steps can be run independently by setting the following flags.
+run_generate_controls: True
+run_allocate_hh: True
+
+# File names. Most likely, these will remain unchanged. 
+parcel_file: 'parcels_urbansim.txt'
+synthetic_pop_file: 'hh_and_persons.h5'
+taz_layer: 'study_area_taz'
+
+# optional proportion adjustments to alter the default proportions applied to 
+# the synthetic population instead of (or in addition to) adjustments to totals
+# see proportion_adjustments.csv for an example of adjustments to race and household size
+# each TAZ should sum to 1 within each category (e.g., race, household size)
+proportion_adjustments_file: 'adj_proportions.csv' 
+
+# Output dir. This is where the inputs to populationsim will reside. 
+# Warning- this entire directory will be over-written. 
+output_dir: 'C:\Users\jkolberg\PythonProjects\PSRC\scenario-builder-urbansim2\projects\recent_movers\popsim_run_dir'
+
+# PUMS data year
+pums_year: 2021
+# PUMS overwrite download (Set to True to force re-download of PUMS data)
+pums_overwrite: False
+
+# Results for only study area TAZs can be updated if True
+# If False, only synthetic records will be written to h5 file
+# Set to True for limited sub-area analysis or False for full-scale regional analysis
+update_existing_h5: False
+update_jobs: True
+update_hh: True
+update_persons: True
+
+taz_id: 'taz'
+block_group_id: 'geoid10'
+parcel_id: 'parcelid'
+
+household_cols: ['hh_size_1', 'hh_size_2', 'hh_size_3',
+       'hh_size_4', 'hh_size_5', 'hh_size_6', 'hh_size_7_plus', 'workers_0',
+       'workers_1', 'workers_2', 'workers_3_plus', 'income_lt25',
+       'income_gt25_lt50', 'income_gt50_lt75', 'income_gt75_lt100',
+       'income_gt100_lt200', 'income_gt200', 'rent','is_recent_mover']
+
+person_cols: ['school_no', 'school_yes', 'male',
+       'female', 'age_5_and_under', 'age_5_to_9', 'age_10_to_14', 'age_15_to_17', 'age_18_to_24', 'age_25_to_34', 'age_35_to_44',
+       'age_45_to_54', 'age_55_to_64', 'age_65_to_74', 'age_75_to_84', 'age_above_85', 'is_worker']
